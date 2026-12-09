@@ -1,0 +1,4 @@
+.git
+**/*.so
+**/*.sqlite*
+**/__pycache__

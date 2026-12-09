@@ -1,0 +1,4 @@
+services:
+  bench:
+    build: .
+    stdin_open: true

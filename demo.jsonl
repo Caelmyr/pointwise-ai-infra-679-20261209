@@ -1,0 +1,10 @@
+{"op":"capture","id":"bridge","triggers":[["before",99,100,100],["wide",104,100,110],["narrow",105,105,110]],"arrivals":[["early",100],["shared",105],["followup",109]]}
+{"op":"offer","id":"main","capture":"bridge","primary":[104,105],"secondary":[100,105]}
+{"op":"offer","id":"guard","capture":"bridge","primary":[99,99],"secondary":[100,100]}
+{"op":"adopt","id":"guard"}
+{"op":"adopt","id":"main"}
+{"op":"witness","id":"main","trigger":"wide"}
+{"op":"read","id":"main"}
+{"op":"adopt","id":"main"}
+{"op":"offer","id":"later","capture":"bridge","primary":[105,105],"secondary":[109,109]}
+{"op":"adopt","id":"later"}
