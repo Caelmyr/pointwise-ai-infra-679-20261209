@@ -1,1 +1,1 @@
-# CPython standard library. Build the bundled native component with a C11 compiler.
+# CPython 3.11 standard library only; no third-party packages are required.

@@ -26,6 +26,36 @@ def unique(pairs):
     return found
 
 
+def write_reply(sink, reply):
+    """Encode one reply without materializing a frame-sized string.
+
+    A sheet read can contain two full pair lists, so a plain ``json.dumps``
+    would hold the whole serialized frame next to the decoded objects.
+    Encoding field by field keeps only one small chunk live at a time while
+    emitting byte-identical compact JSON.
+    """
+    encoder = json.JSONEncoder(separators=(',', ':'))
+
+    def emit(value):
+        for chunk in encoder.iterencode(value):
+            sink.write(chunk)
+
+    if not isinstance(reply, dict):
+        emit(reply)
+        sink.write('\n')
+        return
+    sink.write('{')
+    first = True
+    for key, value in reply.items():
+        if not first:
+            sink.write(',')
+        first = False
+        emit(key)
+        sink.write(':')
+        emit(value)
+    sink.write('}\n')
+
+
 def serve(source, sink, handler):
     for raw in incoming(source):
         try:
@@ -37,5 +67,5 @@ def serve(source, sink, handler):
             reply = {'error': str(exc)}
         except sqlite3.Error:
             reply = {'error': 'archive operation failed'}
-        sink.write(json.dumps(reply, separators=(',', ':')) + '\n')
+        write_reply(sink, reply)
         sink.flush()

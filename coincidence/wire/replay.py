@@ -17,7 +17,7 @@ def summarize(replies):
             captured.add(record['captured'])
         elif 'offer' in record:
             offered.add(record['offer'])
-        elif 'adopted' in record:
+        elif 'adopted' in record and isinstance(record['adopted'], str):
             replays += bool(record.get('replay'))
             installed.add(record['adopted'])
     return {'captures': sorted(captured), 'offers': sorted(offered), 'installed': sorted(installed),

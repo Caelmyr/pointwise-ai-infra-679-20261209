@@ -14,6 +14,6 @@
 | Case | Input | Implementation | Test |
 | --- | --- | --- | --- |
 | TRAP-09 | Two independent receiver events share the highest allowed tick | `coincidence/pulse/capture.py` | `tests/test_capture.py::TestCapture::test_coordinates_fit_signed_sixty_four_bit_range` |
-| TRAP-14 | Exact eligible gate at the terminal tick with an ineligible neighbor | `coincidence/compute/kernel.c` | `tests/test_compute.py::TestCalculation::test_measurements_exactly_at_gate_are_eligible` |
+| TRAP-14 | Exact eligible gate at the terminal tick with an ineligible neighbor | `coincidence/compute/native.py` | `tests/test_compute.py::TestCalculation::test_measurements_exactly_at_gate_are_eligible` |
 | TRAP-35 | Reopen an already adopted receipt and repeat it | `coincidence/journal/archive.py` | `tests/test_archive.py::TestArchive::test_cold_open_keeps_actual_receipt_and_replay` |
 | TRAP-42 | Extra frame bytes leave another valid request behind | `coincidence/wire/codec.py` | `tests/test_wire.py::TestWire::test_oversized_request_drains_only_to_next_newline` |

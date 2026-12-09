@@ -1,3 +1,14 @@
+/*
+ * Reference implementation of the per-trigger nearest-pulse scan.
+ *
+ * The production matcher lives in coincidence/compute/native.py: it processes
+ * trigger gates in earliest-deadline order and assigns each one the earliest
+ * still-unused arrival in its window through a disjoint-set successor
+ * structure.  It enforces that a trigger and an arrival are never reused
+ * inside one sheet and produces a maximum cardinality one-to-one matching.
+ * This C file is kept as a readable statement of the original nearest-in-gate
+ * rule; it is no longer built or loaded by the application.
+ */
 #include <stddef.h>
 #include <stdint.h>
 
